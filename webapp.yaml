@@ -42,10 +42,12 @@ kind: Service
 metadata:
   name: webapp-service
 spec:
+  type: NodePort
   selector:
     app: webapp # it should match the lables of the pods so that this service will know to which pod it needs to forward the request.
   ports:
     - protocol: TCP
       port: 3000 # to keep things simple keep port and targetPort same
       targetPort: 3000 # should be same as containerPost of a pod
+      nodePort: 30100 # node where service will be avaiable externally eg - http://node-ip:30100
 
