@@ -16,12 +16,12 @@ spec:
     spec:
       containers:
       - name: webapp
-        image: nanajanashia/k8s-demo-app:1.0
+        image: nanajanashia/k8s-demo-app:v1.0
         ports:
         - containerPort: 3000
         env:
         - name: USER_NAME
-        valueFrom:
+          valueFrom:
             secretKeyRef:
               name: mongo-secret
               key: mongo-user
@@ -48,6 +48,6 @@ spec:
   ports:
     - protocol: TCP
       port: 3000 # to keep things simple keep port and targetPort same
-      targetPort: 3000 # should be same as containerPost of a pod
+      targetPort: 3000 # should be same as containerPort of a pod
       nodePort: 30100 # node where service will be avaiable externally eg - http://node-ip:30100
 
